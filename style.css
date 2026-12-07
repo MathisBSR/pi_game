@@ -1,0 +1,267 @@
+body {
+    background-color: rgb(5, 22, 15);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100vh;
+
+    position: relative;
+    margin: 0;
+}
+
+@font-face {
+    font-family: medium;
+    src: url("fonts/GeistMono-Medium.ttf");
+}
+
+@font-face {
+    font-family: light;
+    src: url("fonts/GeistMono-Light.ttf");
+}
+
+@font-face {
+    font-family: regular;
+    src: url("fonts/GeistMono-Regular.ttf");
+}
+
+.logo {
+    width: 120px;
+    height: auto;
+    margin-bottom: 60px;
+}
+
+.fade {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 20%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        rgba(5, 22, 15, 1) 0%,
+        rgba(0, 0, 0, 0) 100%
+    );
+}
+
+#input {
+    outline: none;
+    border: none;
+    font-size: 50px;
+    padding: 0;
+    padding-top: 3px;
+
+    height: 60px;
+
+    background-color: rgb(5, 22, 15);
+    color: rgb(160, 160, 160);
+}
+
+/* Chrome, Safari, Edge, Opera */
+#input::-webkit-outer-spin-button,
+#input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+/* Firefox */
+#input[type="number"] {
+    appearance: textfield;
+}
+
+.numbers {
+    display: flex;
+    width: 100%;
+    border-bottom: grey solid 1px;
+    overflow: hidden;
+    font-family: medium;
+    height: 60px;
+}
+.spans {
+    width: 50%;
+    display: flex;
+    justify-content: right;
+    overflow: hidden;
+}
+.input_container {
+    width: 50%;
+    display: flex;
+    justify-content: left;
+    overflow: hidden;
+}
+
+::selection {
+    background-color: rgb(3, 15, 10);
+}
+
+#win {
+    font-size: 50px;
+    color: rgb(0, 85, 0);
+}
+
+#lose {
+    font-size: 50px;
+    color: rgb(197, 0, 0);
+}
+
+#hint {
+    font-size: 50px;
+    color: rgb(39, 39, 39);
+}
+
+p {
+    color: rgb(160, 160, 160);
+    font-size: 20px;
+    margin: 5px;
+    font-family: regular;
+}
+#retry {
+    margin-top: 20px;
+    margin-bottom: 25px;
+    opacity: 0;
+    color: rgb(160, 160, 160);
+    background-color: rgb(3, 15, 10);
+    padding: 7px 12px;
+    outline: none;
+    border: grey 2px solid;
+    font-size: 20px;
+    border-radius: 10px;
+    transition: background-color 0.2s;
+}
+
+#retry:hover {
+    background-color: rgb(0, 10, 0);
+}
+
+.mode_block {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.mode_block p {
+    width: 150px;
+    margin: 0 15px;
+}
+
+.mode_block p:nth-child(1) {
+    text-align: right;
+}
+
+/* ----- Toggle button ------ */
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 60px;
+    height: 34px;
+}
+
+.switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+}
+
+.slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgb(10, 37, 26);
+    transition: 0.4s;
+    border-radius: 34px;
+}
+
+.slider:before {
+    position: absolute;
+    content: "";
+    height: 26px;
+    width: 26px;
+    left: 4px;
+    bottom: 4px;
+    background-color: rgb(5, 22, 15);
+    transition: 0.4s;
+    border-radius: 50%;
+}
+
+input:checked + .slider:before {
+    transform: translateX(26px);
+}
+
+.new_best {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    display: none;
+}
+
+.new_best.active {
+    display: block;
+    animation: new_best_block 1.8s ease forwards;
+}
+
+@keyframes new_best_block {
+    0% {
+        opacity: 0;
+    }
+    10% {
+        opacity: 1;
+    }
+    90% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.new_best h1 {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -100%) scale(0);
+    font-size: 70px;
+    font-family: medium;
+    color: white;
+}
+
+.new_best.active h1 {
+    animation: new_best_text 1.8s ease forwards;
+}
+
+@keyframes new_best_text {
+    0% {
+        transform: translate(-50%, -100%) scale(0);
+    }
+    15% {
+        transform: translate(-50%, -100%) scale(1.2);
+    }
+    23% {
+        transform: translate(-50%, -100%) scale(1);
+    }
+    90% {
+        transform: translate(-50%, -100%) scale(1);
+    }
+    100% {
+        transform: translate(-50%, -100%) scale(0);
+    }
+}
+
+.new_best img {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+}
+
+.new_best.active img {
+    animation: new_best_block 1.8s ease forwards;
+}

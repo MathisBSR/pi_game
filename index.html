@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Pi Game</title>
+        <link rel="stylesheet" href="style.css" />
+        <link rel="shortcut icon" href="assets/logo.svg" type="image/svg" />
+    </head>
+    <body>
+        <div class="fade"></div>
+        <img class="logo" src="assets/logo.png" />
+        <div class="numbers">
+            <div class="spans">
+                <span id="win"></span>
+                <span id="lose"></span>
+            </div>
+            <div class="input_container">
+                <span id="hint"></span>
+                <input id="input" type="number" />
+            </div>
+        </div>
+        <br />
+        <p id="time">Temps : 0s</p>
+        <p id="nb_dec">Décimales réussies : 0</p>
+        <p id="best">Meilleur score : 0</p>
+        <button id="retry">Retry</button>
+        <p>Mode :</p>
+        <div class="mode_block">
+            <p>Test</p>
+            <label class="switch">
+                <input id="mode_checkbox" type="checkbox" />
+                <span class="slider round"></span>
+            </label>
+            <p>Training</p>
+        </div>
+
+        <div class="new_best">
+            <img src="assets/new_best.gif" alt="new best gif" />
+            <h1>NEW BEST !!!</h1>
+        </div>
+
+        <audio id="lose_audio">
+            <source src="assets/lose.mp3" type="audio/mp3" />
+        </audio>
+
+        <script src="script.js"></script>
+    </body>
+</html>
